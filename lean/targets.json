@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021120-FCDB-SignedHarmonicSumsEventuallyExceedReciprocalLcm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c21a5dffb8ac0917683daa0b408897a74eecbde2cd39c8c0f0273d77c1a3de26",
+      "source": {
+        "revision": "97fbf55c14aacc5f037b560961e55a78cb1b3623",
+        "path": "README.md",
+        "sha256": "6709ebae1e0570bae13970a3e75efe3269313e873d90b4378a8aefd4b354a640",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "p. 42, the paragraph following the non-strict least-common-multiple bound in the 1980 monograph, PDF page 38 in the UC San Diego scan.",
+        "prior_credit": "Erdős and Graham recorded the non-strict bound and an equality example at length four. Formal Conjectures formalized both facts."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it true that for all sufficiently large $n$, every choice of coefficients with $S_n(\\delta)\\ne 0$ satisfies $|S_n(\\delta)|>1/L_n$?",
+          "title": "Erdős and Graham’s eventual strict lower bound question for signed harmonic sums",
+          "value": "The question asks whether the first positive lattice point allowed by the common denominator eventually ceases to be attainable."
+        },
+        "zh": {
+          "statement": "是否对所有充分大的 $n$，任意一组满足 $S_n(\\delta)\\ne 0$ 的系数都有 $|S_n(\\delta)|>1/L_n$？",
+          "title": "埃尔德什与格雷厄姆关于带符号调和和的最终严格下界问题",
+          "value": "该问题追问通分后允许的第一个正格点是否最终不再能由带符号调和和取到。"
+        }
+      }
+    }
+  }
 }
