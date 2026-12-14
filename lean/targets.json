@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c21a5dffb8ac0917683daa0b408897a74eecbde2cd39c8c0f0273d77c1a3de26",
-      "source": {
-        "revision": "731016e6eef9e918e9a612e5b7ef52f2d35c8fa7",
-        "path": "README.md",
-        "sha256": "5f884a67c79dbf3cfeed5b74dd9fe7984a6915c720ee9ebcd9071dba6ddb8f06",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "p. 42, the paragraph following the non-strict least-common-multiple bound in the 1980 monograph, PDF page 38 in the UC San Diego scan.",
-        "prior_credit": "Erdős and Graham recorded the non-strict bound and an equality example at length four. Formal Conjectures formalized both facts."
-      },
       "reading": {
         "en": {
           "statement": "Is it true that for all sufficiently large $n$, every choice of coefficients with $S_n(\\delta)\\ne 0$ satisfies $|S_n(\\delta)|>1/L_n$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于带符号调和和的最终严格下界问题",
           "value": "该问题追问通分后允许的第一个正格点是否最终不再能由带符号调和和取到。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "阈值处的长度包含在断言内。长度零被正阈值排除。长度一时最小公倍数为一，长度四时系数依次为零、一、负一、负一，绝对值为十二分之一，恰等于倒数。这些长度可由统一阈值排除。",
+        "correspondence": {
+          "conclusion": "每组满足条件的和，其绝对值严格大于该长度的最小公倍数倒数。其否定要求对每个阈值找到达到或超过该阈值的合规非零和，其绝对值至多等于倒数。通分的非严格下界把该失败情形化为等号。",
+          "correspondence": "同一修订的中英文题面用同一组公式。整数系数经强制转换进入有理数，完整保留三个允许值与精确除法。倒数小于绝对值和题面所写绝对值大于倒数在有理数中完全等价。",
+          "definitions": "输入为正整数长度及一组允许省项的带符号系数。零基索引加一后列全原问的分母。正整数区间的最小公倍数决定倒数下界，加入一与专著的写法等价。",
+          "hypotheses": "一个正整数阈值先于全部长度及系数选取。对任一达到阈值的长度，每个整数系数须分别等于负一、零或一，且整个有理和须非零。",
+          "reviewer": "site-review-_PeRTlBOGKHbvbceu8HInA9jEs4hBgfVXX72t0ve5ro",
+          "scope": "专著的终究排除等号是本条所录独立子问。相邻的两条逼近零上界问题以及后段的零和子序列问题各有不同结论。已核外部成果覆盖全长度的非严格下界与单一长度的等号。",
+          "source_statement": "Erdős 与 Graham 的 1980 年专著第 42 印刷页（UCSD PDF 第 38 页）给出非严格下界后写道 “For large n we no doubt must have inequality but this we cannot prove.” 随后列出小长度取等号的例子。Bloom 第 317 题第二问明确写出充分大的长度、任意系数与非零条件。"
+        },
+        "dependencies": "目标仅导入 Mathlib，使用 Fin、整数到有理数的强制转换、有限和、闭区间最小公倍数和有理数绝对值。固定外部声明及其 Apache-2.0 代码用于范围与归功核对。本站目标展开及准入由题仓固定提交的正式 CI 和同次运行产物确认。",
+        "domains": "长度与阈值为自然数且实际长度为正。系数是按长度编号的整数函数，各分量限制在负一、零、一。求和、绝对值与比较在有理数内进行，最小公倍数先在自然数内计算。",
+        "evidence": {
+          "audit_sha256": "09aee2bd9216af9ef88a638bad88e604bb6cc2bb9468cfbe809df16da3fe20e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "70e169858b4664e8560f3f9da9890f2f3123cf02801fd7902a0290b47331663a"
+        },
+        "nonvacuity": "任意正长度取首项系数为一其余为零，和为一，满足全部前提。零系数向量则给出零和，严格下界只对非零和提出要求。",
+        "preparer": "site-publication-731016e6eef9e918e9a612e5b7ef52f2d35c8fa7",
+        "reviewer": "site-review-_PeRTlBOGKHbvbceu8HInA9jEs4hBgfVXX72t0ve5ro",
+        "source_sha256": "5f884a67c79dbf3cfeed5b74dd9fe7984a6915c720ee9ebcd9071dba6ddb8f06",
+        "target_digest": "c21a5dffb8ac0917683daa0b408897a74eecbde2cd39c8c0f0273d77c1a3de26"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "p. 42, the paragraph following the non-strict least-common-multiple bound in the 1980 monograph, PDF page 38 in the UC San Diego scan.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham recorded the non-strict bound and an equality example at length four. Formal Conjectures formalized both facts.",
+        "revision": "731016e6eef9e918e9a612e5b7ef52f2d35c8fa7",
+        "sha256": "5f884a67c79dbf3cfeed5b74dd9fe7984a6915c720ee9ebcd9071dba6ddb8f06"
+      },
+      "state": "ready",
+      "target_digest": "c21a5dffb8ac0917683daa0b408897a74eecbde2cd39c8c0f0273d77c1a3de26"
     }
   }
 }
