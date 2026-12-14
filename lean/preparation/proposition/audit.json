@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许 n 等于 N。任意可能的自然数阈值都能通过取它与一的最大值改成正阈值。孤立小长度的等号可落在阈值前。",
+      "clause": "positive-uniform-threshold",
+      "conclusion": "命题要求严格不等式在整个尾部区间成立。按次序加入各长度的系数后，阈值仍保持同一个。",
+      "definitions": "充分大解释为自然数序列的最终成立，即从一个阈值起对每个后续长度成立。阈值可取至少一。",
+      "dependencies": "原书使用 For large n，固定网页写 for sufficiently large n，固定外部声明采用 Filter.atTop，三种表达均为同一自然数尾部。",
+      "hypotheses": "Lean 把 1 ≤ N 写在存在量词内，且每个 n 须通过 N ≤ n 的前件。原文讨论正长度。",
+      "nonvacuity": "每个自然数阈值都有正整数长度达到阈值，且每个这样的长度至少有首项单独取一的允许系数。",
+      "quantifiers": "先存在单一自然数阈值 N，再全称量化 n。N 在系数序列进入作用域前确定，故适用于所有允许的选择。",
+      "scope_and_credit": "原书与网页第二问支持该量词次序。关联的两个上界问题需要不同的全称及存在量词，另有独立登记。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零系数与负系数均合法。长度四的原书例子以零作为首项系数，说明定义域须包含能省略第一项的向量。",
+      "clause": "coefficient-domain",
+      "conclusion": "每个通过逐点检查且总和非零的向量都受严格下界约束。原书允许通过系数零省略对应项。",
+      "definitions": "Fin n → ℤ 正好表示一组长度为 n 的整数系数。零基索引 k 对应书中第 k.val 加一项。",
+      "dependencies": "整数转换到有理数后保留三个允许值。上游有理系数的值域包含关系等价于此处的逐点析取，因为三个值均有唯一整数原像。",
+      "hypotheses": "逐点析取把每个系数精确限制为负一、零或一，也允许各位置独立选择。全为正负一只是其中一类。",
+      "nonvacuity": "任意正长度都存在首项为一的合法向量，其余项可以全为零，同时满足后续的非零要求。",
+      "quantifiers": "对每个达到阈值的长度量化所有函数 δ，随后用内层 ∀ k 检查该函数的每一个分量。",
+      "scope_and_credit": "专著第 42 页给出零及正负一三种取值。Bettin、Molteni 与 Sanna 的 2018 年论文只允许正负一，所得结果覆盖系数族的子集。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首尾索引给出分母一和 n。长度一恰有一项。原书介绍句出现的零下标应以同页具体下界的陈列公式从一开始为准。",
+      "clause": "signed-harmonic-sum",
+      "conclusion": "所得 s 等于中英文题面定义的带符号调和和。取绝对值之前保留整组系数造成的正负和抵消。",
+      "definitions": "Finset.univ 枚举零至 n 减一。分母将索引转为有理数后加一，故枚举一至 n。有理数除法精确表示每个单位分数的带符号倍数。",
+      "dependencies": "定义依赖 Mathlib 的有限求和、有理数算术与整数强制转换。转型在加一前完成，末项的分母就是 n。",
+      "hypotheses": "由 k.val 非负和 k.val 小于 n 可知 k.val 加一为一至 n 的正整数。各 δ k 转入有理数后参与计算。",
+      "nonvacuity": "取首项为一、其他项为零得到 s 为一。长度四用书中系数也能得到负的非零 s，考察绝对值有实质意义。",
+      "quantifiers": "对任一固定的长度与系数函数，在全部 Fin n 元素上求和。每个分母对应一个系数位置。",
+      "scope_and_credit": "专著第 42 页的下界公式与 Bloom 第二问同时给出分母一至 n。固定 Formal Conjectures 文件使用相同的有限求和。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "添加一不改变原书二至 n 的最小公倍数。n 为一时两种约定均给出一，n 为四时算出十二。",
+      "clause": "least-common-multiple",
+      "conclusion": "比较前将 L 转入有理数计算倒数。把 s 乘以 L 就得到整数，因此非零 s 的绝对值至少为该倒数。",
+      "definitions": "自然数 Finset.Icc 1 n 是含端点的一至 n。恒等函数取该区间每个元素为最小公倍数的输入。",
+      "dependencies": "Mathlib 的 Finset.Icc 与 Finset.lcm 给出整数分母的公共倍数。固定上游论证用 Finset.dvd_lcm 和 Int.one_le_abs 证明非严格界。",
+      "hypotheses": "实际长度至少为一，区间内没有零。区间内的每个分母整除 L，且 L 为正。",
+      "nonvacuity": "正性使倒数是真正的正数下界。长度四的例子确实取得该值，使最终排除等号成为额外要求。",
+      "quantifiers": "L 仅在固定长度后定义，随 n 改变。同一长度内的所有系数选择使用完全相同的 L。",
+      "scope_and_credit": "最小公倍数倒数及长度四等号均来自原书。固定上游 claim2_inequality 的结论是全长度的非严格下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零向量必然给出零和。某些有非零项的向量同样会抵消，例如分母二、三、六取一、负一、负一。",
+      "clause": "nonzero-sum",
+      "conclusion": "只有前件成立才要求绝对值严格超过倒数，因而绝对值零不会直接制造反例。",
+      "definitions": "s 是有理数和，s ≠ 0 等价于其绝对值非零。固定上游用绝对值非零作为前件，选出的向量完全相同。",
+      "dependencies": "等价性依赖有理数中绝对值为零当且仅当本数为零，以及整数系数转为有理数后进行精确求和。",
+      "hypotheses": "前件要求整组系数形成的总和非零。单个系数可为零，非零系数之间发生抵消也可能得到零和。",
+      "nonvacuity": "对任何正长度首项为一的例子提供非零总和。原书长度四的等号例子也通过这项前件。",
+      "quantifiers": "每个合规向量的和都独立接受一次非零条件判断。阈值和长度的作用域覆盖该判断。",
+      "scope_and_credit": "专著同段先说明排除零值，Bloom 的第二问明确写出该条件。这个条件与随后讨论构造精确零和的子问有不同作用。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度四的和为负十二分之一，倒数为十二分之一，所以恰在严格边界。单一固定长度只能约束阈值的下限。",
+      "clause": "strict-bound",
+      "conclusion": "目标要求整数 L 乘 s 的绝对值在阈值之后始终至少为二，也就是对所有这些非零和排除取等号。",
+      "definitions": "Lean 将倒数写在左侧，因此小于号表达题面中绝对值大于倒数的关系。两边均是精确有理数。",
+      "dependencies": "非严格引理由通分和整数绝对值下界给出。严格比较等价于排除同一格点上的等号，仍须额外证明。",
+      "hypotheses": "应用比较时已知 L 为正且 s 非零。通分保证整数 L 乘 s 的绝对值至少为一。",
+      "nonvacuity": "对长度至少二，首项为一的向量给出绝对值一，而 L 至少为二。因而严格不等式可对部分合规向量成立，问题问的是逐长度全称成立。",
+      "quantifiers": "严格不等式须对同一阈值后的每一个长度及每组符合取值和非零要求的系数成立。",
+      "scope_and_credit": "原书明确提出大长度应为严格不等式。固定的 Erdos317.erdos_317.variants.claim2 含 sorry，另两个已写完的声明分别给出全长度的非严格下界和长度四的等号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度四的反例表明任何可行阈值至少为五。固定有限多个长度的例子可全部放在更大的阈值之前。",
+      "clause": "complete-eventual-statement",
+      "conclusion": "wishpool_solution 证明统一阈值存在。wishpool_disproof 证明该闭合命题的否定，数学上等价于等号在无界多的长度出现。",
+      "definitions": "wishpool_target_prop 是闭合 Prop。有限索引、逐点取值、有理和及公共分母全部由命题自身确定。",
+      "dependencies": "静态对应依据冻结 Lean 字节、专著和固定上游文件。外部文件的 Apache-2.0 许可与源码范围已核。题仓正式 CI 才能给出该提交的验收结果。",
+      "hypotheses": "否证见证仍须满足长度、三值系数和非零前件。其绝对值至多是倒数，由全域非严格下界进一步确定为等号。",
+      "nonvacuity": "所有长度都可选择合法非零和，因此阈值后的全称断言有实际输入。通分下界与等号例子明确给出待判定的边界。",
+      "quantifiers": "命题为存在正阈值、其后任意长度、任意合规系数均满足结论。否定要求对每个阈值都出现一个至少同样大的失败长度及一个见证向量。",
+      "scope_and_credit": "本题沿用数论、专著及开放问题分类。原书为提问原件，Bloom 快照为状态与重述证据，Formal Conjectures 引文归功于相关形式化成果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "70e169858b4664e8560f3f9da9890f2f3123cf02801fd7902a0290b47331663a",
+  "repository": "lean4human/L4H-20261214-021120-FCDB-SignedHarmonicSumsEventuallyExceedReciprocalLcm",
+  "reviewer_operation": "site-review-_PeRTlBOGKHbvbceu8HInA9jEs4hBgfVXX72t0ve5ro",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立核读固定的 1980 年专著扫描本第 42 印刷页（PDF 第 38 页），原文在非严格下界后明确提出大长度应排除等号，并写明作者当时不能证明。以该页显示的从一到 n 的求和式为准。Bloom 第 317 题第二问明确重述允许负一、零、一及非零和条件。冻结双语题面与此相同。Lean 将同一阈值放在所有长度与系数之前，保留严格符号与零和例外，证明或否证整个闭合命题即可回答本子问。上下相邻的两个指数上界问及零和子序列问各有独立目标。固定 Formal Conjectures 文件的严格声明以 sorry 结束，已写出的两个证明分别覆盖非严格下界与长度四的等号。固定目录及同版管理引文支持开放问题登记。",
+  "source_digest": "5f884a67c79dbf3cfeed5b74dd9fe7984a6915c720ee9ebcd9071dba6ddb8f06",
+  "target_id": "proposition"
+}
